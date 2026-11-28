@@ -1,0 +1,24 @@
+# N64Recomp configuration for Samurai Shodown 64: Warriors Rage (sams64_2). Derived from recomp/buriki.toml (MIT).
+# Memory map from the ROM's crt0 (docs/BOOT_PLAN_sams64_2.md). Sections: tools/sams64_2/sections_sams64_2.py
+[input]
+symbols_file_path = "sams64_2.syms.toml"
+rom_file_path = "../work/recomp_rom.bin"
+output_func_path = "generated"
+functions_per_output_file = 100
+recomp_include = "#include \"recomp.h\"\n#include \"kernel.h\""
+trace_mode = true
+# Same BIOS as game 1: Status.FR=1 (to re-check at first boot).
+uses_mips3_float_mode = true
+
+[patches]
+# Kernel functions found by extract_sams64_2.py (COP0 / cache instructions N64Recomp cannot translate).
+# To be rewritten by hand in the runtime.
+ignored = [
+    "func_80100000",   # exception handler (mfc0 Cause/EPC, mtc0 EPC, eret)
+    "func_80107A30",   # TLB entry write (mtc0 EntryHi/EntryLo0/EntryLo1/Index/PageMask, tlbwi)
+    "func_80107AB8",   # cache mode (mfc0/mtc0 Config)
+    "func_80107ADC",   # cache flush + mode (cache, mfc0/mtc0 Config)
+    "func_80107B3C",   # cache op
+    "func_80107B80",   # cache op
+    "func_80107BC4",   # cache op + mode (Config)
+]
