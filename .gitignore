@@ -1,0 +1,71 @@
+# --- Game content: never commit (copyrighted; everyone uses their own dump) ---
+*.zip
+*.bin
+roms/
+work/
+# C translated from the game's program, and files generated from it
+recomp/generated/
+recomp/buriki.syms.toml
+recomp/runtime/func_table.cpp
+
+# --- Downloaded toolchain (N64Recomp, Ghidra, JDK, MAME source) ---
+third_party/
+
+# --- Build output ---
+recomp/build_obj/
+recomp/*.exe
+recomp/runtime/recomp.h
+recomp/recomp_log.txt
+tools/**/*.exe
+
+# --- Runs, captures, logs ---
+recomp/*.log
+recomp/*.log.out
+recomp/*.wav
+recomp/*.png
+recomp/frames*/
+recomp/hdtest/
+recomp/nettest/
+recomp/run*.txt
+*.bmp
+
+# --- Per-player files written next to the exe ---
+recomp/settings.ini
+recomp/controls.ini
+recomp/nvram.bin
+recomp/nvram.bin.tmp
+recomp/menu_art.png
+
+# --- misc ---
+__pycache__/
+recomp/*.out
+recomp/soak_script.txt
+
+# --- Installer packages (tools/install/make_package.py) ---
+dist/
+tools/install/*.ico
+
+# --- SamuRecomp (Samurai Shodown 64) ---
+# Never commit: ROMs, files made from the ROM, built programs
+cov_auto.txt
+recomp/sams64.syms.toml
+recomp/sams64_*.bin
+tools/sections_buriki.py
+*.exe
+*.dll
+*.log
+tools/data/functions_*_sams64.txt
+roms/
+
+# --- SamuRecomp 2 (Warriors Rage) ---
+# Never commit: ROMs, files made from the ROM, built programs, your artwork
+build/
+recomp/sams64_2.syms.toml
+recomp/kernel_funcs.txt
+tools/data/functions_*_sams64_2.txt
+tools/sections_buriki.py
+menu_art.*
+*.jpg
+*.jpeg
+*.webp
+recomp/sams64_2.toml
