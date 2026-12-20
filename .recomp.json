@@ -1,0 +1,37 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Samurai Shodown 64: Warriors Rage",
+  "wikidata": "Q3282007",
+  "system": "Arcade",
+  "type": "recomp",
+  "project": "SamuRecomp 2",
+  "status": "playable",
+  "approach": "Static recompilation with N64Recomp and a hand-written Hyper Neo Geo 64 hardware model, based on ReBuriki",
+  "original": {
+    "revision": "MAME set sams64_2 (005... ROMs)",
+    "files": [
+      {
+        "name": "sams64_2.zip"
+      },
+      {
+        "name": "hng64.zip"
+      }
+    ]
+  },
+  "maintainers": [
+    {
+      "name": "nnnns75",
+      "link": "https://github.com/nnnns75"
+    }
+  ],
+  "links": [
+    {
+      "label": "Build guide",
+      "url": "https://github.com/nnnns75/samourai-64---2-warriors-rage-/blob/main/docs/BUILD.md"
+    }
+  ],
+  "tags": [
+    "Hyper Neo Geo 64"
+  ],
+  "notes": "Bring your own ROMs. You build it yourself on Linux; the result is a Windows program that runs with Wine, Proton or on Windows."
+}
